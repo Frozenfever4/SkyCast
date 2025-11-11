@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>SkyCast — Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="navbar">
+    <div class="brand"><div class="logo">W</div>SkyCast</div>
+    <div class="navlinks">
+      <a href="{{ url_for('home') }}" class="accent">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('payment') }}">Payment</a>
+      <a href="{{ url_for('favourites') }}">Favourites</a>
+      <a href="{{ url_for('future_pred') }}">Future Pred</a>
+      <a href="{{ url_for('admin_login') }}" class="nav-link">Admin</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="search-card" style="margin-bottom:12px; border-left:4px solid #ffd86b;">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="hero">
+      <!-- Left: search + weather -->
+      <div>
+        <div class="search-card">
+          <h2>Hello, {{ user.name }}</h2>
+          <p style="color:#b6c2dd;margin-top:6px">Search for any city to fetch live weather details.</p>
+
+          <form class="search-bar" method="post" action="{{ url_for('home') }}">
+            <input class="search-input" name="city" placeholder="e.g., Chennai, London, Tokyo" required>
+            <button class="search-btn" type="submit">Search</button>
+          </form>
+
+          {% if error %}
+            <div style="margin-top:12px;color:#ffd1d1;font-weight:700">{{ error }}</div>
+          {% endif %}
+
+          {% if weather %}
+            <div class="weather-card">
+              <div style="display:flex;align-items:center;gap:20px">
+                <div>
+                  <div class="city">{{ weather.city }}, {{ weather.country }}</div>
+                  <div class="temp">{{ weather.temp | round(1) }}°C</div>
+                  <div class="desc">{{ weather.description }}</div>
+                  <div class="meta">
+                    <div>Feels: {{ weather.feels_like }}°C</div>
+                    <div>Humidity: {{ weather.humidity }}%</div>
+                    <div>Wind: {{ weather.wind }} m/s</div>
+                  </div>
+                </div>
+                <div style="margin-left:auto;text-align:center">
+                  <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@4x.png" alt="icon" style="width:120px">
+                  <form method="post" action="{{ url_for('add_fav') }}">
+                    <input type="hidden" name="city" value="{{ weather.city }}">
+                    <button class="btn" type="submit" style="margin-top:8px">Add to Favourites</button>
+                  </form>
+                </div>
+              </div>
+              <div style="margin-top:10px;color:#9fb1d4;font-size:13px">Data fetched at {{ weather.fetched_at }}</div>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Payment previews -->
+        <div class="card-grid" style="margin-top:18px">
+          <div class="plan">
+            <h3>🌱 Guest</h3>
+            <p>View weather for cities. No favourites.</p>
+            <p><b>Free</b></p>
+          </div>
+          <div class="plan">
+            <h3>⭐ Registered</h3>
+            <p>Save up to 10 favourites, faster access.</p>
+            <p><b>Default</b></p>
+          </div>
+          <div class="plan">
+            <h3>💎 Premium</h3>
+            <p>Unlimited favourites, future predictions, priority support.</p>
+            <p><b>Coming soon</b></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: favourites -->
+      <div>
+        <div class="side-card">
+          <h3>Your Favourites</h3>
+          {% if favourites %}
+            <div class="fav-list">
+              {% for fav in favourites %}
+                <div class="fav-item">
+                  <form method="get" action="{{ url_for('home') }}" style="display:flex;gap:10px;align-items:center">
+                    <input type="hidden" name="city" value="{{ fav['city'] }}">
+                    <button type="submit" style="background:none;border:none;color:#e6eef8;font-weight:600;cursor:pointer">{{ fav['city'] }}</button>
+                  </form>
+                  <form method="post" action="{{ url_for('remove_fav') }}">
+                    <input type="hidden" name="city" value="{{ fav['city'] }}">
+                    <button type="submit">Remove</button>
+                  </form>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p style="color:#9fb1d4;margin-top:8px">No favourites yet — add one from the weather card.</p>
+          {% endif %}
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="side-card">
+          <h3>Quick Actions</h3>
+          <p style="color:#9fb1d4">Navigate to pages or manage account.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+            <a class="btn" href="{{ url_for('favourites') }}" style="text-align:center">View Favourites Page</a>
+            <a class="btn secondary" href="{{ url_for('payment') }}" style="text-align:center">Payment Tier</a>
+            <a class="btn" href="{{ url_for('future_pred') }}" style="text-align:center">Future Predictions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 SkyCast — Beautiful weather, smarter planning.</footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Future Predictions — Weatherly</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="navbar">
+    <div class="brand"><div class="logo">W</div>Weatherly</div>
+    <div class="navlinks">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('payment') }}">Payment</a>
+      <a href="{{ url_for('favourites') }}">Favourites</a>
+      <a href="{{ url_for('future_pred') }}" class="accent">Future Pred</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="search-card">
+      <h2>Future Predictions (Prototype)</h2>
+      <p style="color:#b6c2dd">This section is a placeholder for future AI/ML-based temperature and precipitation forecasts. In future iterations we will integrate historical data, models, and visual charts.</p>
+      <p style="margin-top:12px">Planned features:</p>
+      <ul style="color:#b6c2dd;line-height:1.7">
+        <li>7-day forecast charts</li>
+        <li>AI-based anomaly detection and alerts</li>
+        <li>Exportable CSV and scheduled email alerts</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>© 2025 SkyCast</footer>
+</body>
+</html>

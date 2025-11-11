@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Payment Tiers — Weatherly</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="navbar">
+    <div class="brand"><div class="logo">W</div>Weatherly</div>
+    <div class="navlinks">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('payment') }}" class="accent">Payment</a>
+      <a href="{{ url_for('favourites') }}">Favourites</a>
+      <a href="{{ url_for('future_pred') }}">Future Pred</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="search-card">
+      <h2>Payment Tiers</h2>
+      <p style="color:#b6c2dd">Select a tier. (Payments are simulated in this prototype.)</p>
+      <div class="card-grid">
+        <div class="plan">
+          <h3>🌱 Guest</h3>
+          <p>Free: View weather, no favourites.</p>
+          <button class="btn" onclick="alert('Continue as guest (no sign-in change).')">Continue as Guest</button>
+        </div>
+
+        <div class="plan">
+          <h3>⭐ Registered</h3>
+          <p>Default: Save up to 10 favourites.</p>
+          <button class="btn secondary" onclick="alert('You are already registered if logged in.')">Registered</button>
+        </div>
+
+        <div class="plan">
+          <h3>💎 Premium</h3>
+          <p>Unlimited favourites, priority features (coming soon).</p>
+          <button class="btn" onclick="alert('Premium purchase flow coming soon.')">Purchase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 SkyCast</footer>
+</body>
+</html>
